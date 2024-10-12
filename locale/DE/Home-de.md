@@ -1,4 +1,4 @@
-### Dieses Wiki ist auch in [:uk: Englisch](https://github.com/UlysselaGlisse/Itineraires/wiki/home-en) und in [:de: Deutsch](https://github.com/UlysselaGlisse/Itineraires/wiki/Home-de) verfügbar
+### Dieses Wiki ist auch in [:uk: Englisch](https://github.com/skitourenguru/Routes/wiki/home-en) und in [:de: Deutsch](https://github.com/skitourenguru/Routes/wiki/Home-de) verfügbar
 
 Dieses Wiki dient dazu, ein Verfahren vorzustellen, das entwickelt wurde, um ein Netzwerk von Skitourenrouten zu digitalisieren.
 Es ist auf Französisch, Englisch und Deutsch (automatische Übersetzung) verfügbar.
@@ -30,4 +30,4 @@ _Beispiel: Die Route von A nach B besteht aus den Segmenten 1, 2 und 3. Wenn Seg
 
 ## Installation
 
-Um die Installation und Konfiguration durchzuführen, klicken Sie [hier](https://github.com/UlysselaGlisse/Itineraires/wiki/Installation) oder auf den Installations-Tab.
+Um die Installation und Konfiguration durchzuführen, klicken Sie [hier](https://github.com/skitourenguru/Routes/wiki/Installation) oder auf den Installations-Tab.

@@ -109,4 +109,4 @@ S’il y a besoin d’un fichier plus petit, il est toujours possible, après av
 
 _Vue de segments après avoir fait tourner l’algorithme Smooth et l’algorithme Simplify (Simplification method : Distance (Douglas-Peucker), Tolerance : 1 meters)._
 
-## [Erreurs](https://github.com/UlysselaGlisse/Itineraires/wiki/Installation#erreurs)
+## [Erreurs](https://github.com/skitourenguru/Routes/wiki/Installation#erreurs)

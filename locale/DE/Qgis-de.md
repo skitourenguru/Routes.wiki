@@ -106,4 +106,4 @@ Wenn eine kleinere Datei benötigt wird, ist es nach der Ausführung dieses Algo
 
 _Ansicht von Segmenten nach Ausführung des Glättungsalgorithmus und des Vereinfachungsalgorithmus (Vereinfachungsmethode: Abstand (Douglas-Peucker), Toleranz: 1 Meter)._
 
-## [Fehler](https://github.com/UlysselaGlisse/Itineraires/wiki/Installation#erreurs)
+## [Fehler](https://github.com/skitourenguru/Routes/wiki/Installation#erreurs)

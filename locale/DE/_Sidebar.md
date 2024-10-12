@@ -1,7 +1,7 @@
  **[Français](https://github.com/skitourenguru/Routes/wiki)** | **[English](https://github.com/skitourenguru/Routes/wiki/Home-en)** | **[Deutsch](https://github.com/skitourenguru/Routes/wiki/Home-de)**
 ***
 
-## 👨‍🏫 Installation und Konfiguration
+## Installation und Konfiguration
 
 * **[🏡 Home](https://github.com/skitourenguru/Routes/wiki/Home-de)**
 * **[⚙️ Installation (Ubuntu 24.04)](https://github.com/skitourenguru/Routes/wiki/Installation-de)**

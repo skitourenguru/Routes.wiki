@@ -26,6 +26,8 @@ ogr2ogr -f PostgreSQL "PG:user=postgres password=postgres dbname=test" /chemin/v
 
 ````
 
+:heavy_exclamation_mark:_Bien penser à changer le nom de la base de données ainsi que les chemins vers les couches_
+
 * Dans Pgadmin4 ou Qgis :
 
 ````

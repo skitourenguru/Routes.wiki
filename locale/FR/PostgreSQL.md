@@ -1,8 +1,59 @@
-#  Sauvegarde et restauration (Linux)
+# Remplacer les couches de la base de données :
 
-## Remplacer les couches de la base de données :
+En cas de problème, il est possible de remplacer rapidement les couches Segments et Compositions de la base données.
 
-En cas de problème, il est possible de remplacer rapidement les couches Segments et Compositions de la base données grâce à un script bash :
+## Windows
+
+* Dans Pgadmin4 ou dans Qgis > Explorateur > PostgreSQL > <nom de la BD> > Clique-droit > Éxécuter le SQL
+
+````
+
+TRUNCATE TABLE compositions, segments;
+
+ALTER TABLE compositions
+DISABLE TRIGGER ALL;
+
+ALTER TABLE segments
+DISABLE TRIGGER ALL;
+
+````
+
+* Dans un terminal :
+````
+ogr2ogr -f PostgreSQL "PG:user=postgres password=postgres dbname=test" /chemin/vers/Routes/Pays/Pays_Compositions.geojson &&
+
+ogr2ogr -f PostgreSQL "PG:user=postgres password=postgres dbname=test" /chemin/vers/Routes/Pays/Pays_Segments.geojson
+
+````
+
+* Dans Pgadmin4 ou Qgis :
+
+````
+-- Enable again the triggers
+
+ALTER TABLE compositions
+ENABLE TRIGGER ALL;
+
+ALTER TABLE segments
+ENABLE TRIGGER ALL;
+
+-- Insert a first time geometry into compositions layer.
+
+WITH
+    a AS (SELECT compositions.id, st_collect(segments.geom) AS geom
+		FROM compositions, UNNEST(segments) AS iti
+		JOIN segments ON segments.id = iti
+		GROUP BY compositions.id)
+
+	UPDATE compositions
+	SET geom = a.geom
+	FROM a
+	WHERE a.id = compositions.id;
+````
+
+## Linux
+
+Avec un script bash :
 
 - Clique-droit sur /Codes/update_data_from_backup.bash > Propriétés > Exécutable comme programme
 
@@ -15,6 +66,8 @@ dossier="/chemin/vers/backup"
 
 Pour l'exécuter :
 - Clique-droit > Exécuter comme un programme.
+
+#  Sauvegarde et restauration (Linux)
 
 ## Sauvegarder l'ensemble du serveur :
 

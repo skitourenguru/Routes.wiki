@@ -208,13 +208,12 @@ Pour pouvoir éditer la couche Compositions, il est nécessaire d'ajouter une ma
 
 * Modifier les deux premières variables (**db_name** et **group**).
 
-_group correspond au groupe dans lequel la couche Compositions est insérée dans l'interface Couches de Qgis (à gauche). Cela permet de remettre la couche au même endroit à chaque fois. Mettre ce même nom dans la macro - ici postgres_
+_group correspond au groupe dans lequel la couche Compositions est insérée dans l'interface Couches de Qgis (à gauche). Cela permet de remettre la couche au même endroit à chaque fois. Mettre ce même nom dans la macro - ici postgres._
 
 ![Group_Qgis_layers](https://github.com/user-attachments/assets/a0b4ffff-89ba-4338-b228-e76826813f47)
 
 
 Vérifier qu'elle fonctionne correctement en réouvrant Qgis. La table d'attributs de la couche compositions devrait s'ouvrir.
-
 
 
 ## Erreurs

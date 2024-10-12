@@ -1,16 +1,16 @@
-# Installation (Windows 10) :
+# Installation (Windows 10):
 
-# Prérequis
+# Prerequisites
 
 * Qgis
 * Git
 * [Gdal](https://trac.osgeo.org/osgeo4w/)
 
-Avoir un compte Github et demander un accès à [Skitourenguru](https://github.com/skitourenguru)
+Have a Github account and request access to [Skitourenguru](https://github.com/skitourenguru)
 
-Télécharger le répertoire Routes de skitourenguru :
+Download the Routes repository from skitourenguru:
 
-_Dans la barre de recherche Windows - cmd : Invite de commande._
+_In the Windows search bar - cmd: Command Prompt._
 
 ````
 git clone https://github.com/skitourenguru/Routes.git
@@ -20,40 +20,40 @@ git clone https://github.com/skitourenguru/Routes.git
 
 https://www.enterprisedb.com/downloads/postgres-postgresql-downloads
 
-Choisir PostgreSQL Version 16.4, Windows x86-64.
+Choose PostgreSQL Version 16.4, Windows x86-64.
 
-* Faire suivant jusqu'à ce qu'il soit demander un mot de passe. Mettre deux fois "postgres".
-* Faire suivant jusqu'à la fin.
+* Click Next until you're asked for a password. Enter "postgres" twice.
+* Click Next until the end.
 
-### Stack Builder.
+### Stack Builder
 
-* Choisir PostgreSQL 16 > suivant.
-* Choisir Spatial Extensions > Postgis 3.4 ...
+* Choose PostgreSQL 16 > Next.
+* Choose Spatial Extensions > Postgis 3.4 ...
 
 ![Installation_postgis](https://github.com/user-attachments/assets/16838f1f-8170-4289-a4b3-08c87d5eadf2)
 
 
 ### Pgadmin4
 
-Ouvrir Pgadmin4, cliquer sur Serveur :
+Open Pgadmin4, click on Server:
 
-Renseigner le mot de passe donné plus haut ("postgres").
+Enter the password given earlier ("postgres").
 
 ![Connect_to_server](https://github.com/user-attachments/assets/2e4e8f4e-31c3-4a98-a3fd-0a8cf96b37a0)
 
-Créer une base de données :
+Create a database:
 
-Cliquer sur le serveur > clique-droit sur Base de données > Créer - donner un nom et accepté).
+Click on the server > right-click on Databases > Create - give a name and accept).
 
-## Insérer les couches
+## Insert layers
 
-Pour ce projet, au moins trois couches doivent être présentes dans la base de données.
+For this project, at least three layers must be present in the database.
 
-### Segments et compositions :
+### Segments and compositions:
 
-* Dans Pgadmin4 :
+* In Pgadmin4:
 
-Ouvrir un Éditeur de requête  ![Query Tool](https://github.com/user-attachments/assets/98c81e6a-cc50-4a23-a265-d993a567a288) :
+Open a Query Editor ![Query Tool](https://github.com/user-attachments/assets/98c81e6a-cc50-4a23-a265-d993a567a288):
 
 ````
 CREATE EXTENSION IF NOT EXISTS postgis;
@@ -99,21 +99,21 @@ ALTER TABLE IF EXISTS public.mnt
 ALTER TABLE IF EXISTS public.segments
     OWNER to postgres;
 ````
-:heavy_exclamation_mark:_Bien penser à changer le SRID !_
+:heavy_exclamation_mark:_Remember to change the SRID!_
 
 
-* Ouvrir OSGeo4W Shell :
+* Open OSGeo4W Shell:
 
 ````
-ogr2ogr -f PostgreSQL "PG:user=postgres password=postgres dbname=<nom de la base>" /xxxx/Pays/Pays_Segments.geojson
+ogr2ogr -f PostgreSQL "PG:user=postgres password=postgres dbname=<database name>" /xxxx/Country/Country_Segments.geojson
 ````
 ````
-ogr2ogr -f PostgreSQL "PG:user=postgres password=postgres dbname=<nom de la base>" /xxxx/Pays/Pays_Compositions.geojson
+ogr2ogr -f PostgreSQL "PG:user=postgres password=postgres dbname=<database name>" /xxxx/Country/Country_Compositions.geojson
 ````
 
-:heavy_exclamation_mark:_Bien penser à changer le nom de la base et le chemin vers le fichier._
+:heavy_exclamation_mark:_Remember to change the database name and the path to the file._
 
-* Dans Pgadmin4:
+* In Pgadmin4:
 
 ````
 ALTER TABLE compositions
@@ -121,14 +121,14 @@ ALTER segments TYPE INTEGER[] USING string_to_array(segments, ',')::int[];
 
 WITH
     a AS (SELECT compositions.id, st_collect(segments.geom) AS geom
-		FROM compositions, UNNEST(segments) AS iti
-		JOIN segments ON segments.id = iti
-		GROUP BY compositions.id)
+  FROM compositions, UNNEST(segments) AS iti
+  JOIN segments ON segments.id = iti
+  GROUP BY compositions.id)
 
-	UPDATE compositions
-	SET geom = a.geom
-	FROM a
-	WHERE a.id = compositions.id;
+ UPDATE compositions
+ SET geom = a.geom
+ FROM a
+ WHERE a.id = compositions.id;
 
 CREATE INDEX compo_index
 ON compositions
@@ -139,11 +139,11 @@ ON compositions
 USING GIST (geom);
 ````
 
-### Un MNT :
+### A DEM:
 
-Autriche : https://www.data.gv.at/katalog/dataset/b5de6975-417b-4320-afdb-eb2a9e2a1dbf#resources
+Austria: https://www.data.gv.at/katalog/dataset/b5de6975-417b-4320-afdb-eb2a9e2a1dbf#resources
 
-Ouvrir une invite de commande :
+Open a command prompt:
 
 ````
 cmd.exe /c chcp 1252
@@ -151,95 +151,95 @@ cmd.exe /c chcp 1252
 
 
 ````
-"C:\Program Files\PostgreSQL\16\bin\raster2pgsql.exe" -t auto -I /chemin/vers/le/mnt.tif public.mnt | "C:\Program Files\PostgreSQL\16\bin\psql.exe" -d <nom_de_la_base> -U <nom_de_l_utilisateur>
+"C:\Program Files\PostgreSQL\16\bin\raster2pgsql.exe" -t auto -I /path/to/the/dem.tif public.mnt | "C:\Program Files\PostgreSQL\16\bin\psql.exe" -d <database_name> -U <user_name>
 ````
 
-:heavy_exclamation_mark:_Bien penser à changer le chemin vers le mnt, le nom de la base et le nom d'utilisateur - normalement "postgres"._
+:heavy_exclamation_mark:_Remember to change the path to the dem, the database name and the username - normally "postgres"._
 
-_(Attention, l'insertion peut prendre quelques dizaines de minutes.)_
+_(Note, the insertion may take several tens of minutes.)_
 
-## Déclencheurs (Triggers)
+## Triggers
 
-Ouvrir un Éditeur de requêtes ![Query Tool](https://github.com/user-attachments/assets/98c81e6a-cc50-4a23-a265-d993a567a288) :
+Open a Query Editor ![Query Tool](https://github.com/user-attachments/assets/98c81e6a-cc50-4a23-a265-d993a567a288):
 
-Ouvrir un à un les fichiers présents dans Routes/Codes/Triggers. Éxécuter à chaque fois la requête (f5).
+Open one by one the files present in Routes/Codes/Triggers. Execute the query each time (f5).
 
-Vérifier que les déclencheurs sont bien actifs.
+Verify that the triggers are active.
 
-Clique-droit sur la table > Rafraichir
+Right-click on the table > Refresh
 
 ![Triggers](https://github.com/user-attachments/assets/c8afe997-c2f7-458c-be7f-552ff1efee24)
 
-# Ajouter les couches dans Qgis
+# Add layers in Qgis
 
-Pour insérer les couches présentes dans la base de données dans Qgis :
+To insert the layers present in the database into Qgis:
 
-* Couche > Ajouter une couche > Ajouter des couches PostGIS
+* Layer > Add Layer > Add PostGIS Layers
 
-* Dans l'onglet Connexions > Nouveau :
+* In the Connections tab > New:
 
-![Capture d’écran du 2024-10-11 17-33-24](https://github.com/user-attachments/assets/5a7bc86c-4ae9-4665-80a3-34f402656ada)
+![Screenshot of 2024-10-11 17-33-24](https://github.com/user-attachments/assets/5a7bc86c-4ae9-4665-80a3-34f402656ada)
 
-* Connecter
+* Connect
 
-* Dérouler ensuite les couches sous "public", et ajouter Segments et Compositions.
+* Then expand the layers under "public", and add Segments and Compositions.
 
 ![PostgisLayers](https://github.com/user-attachments/assets/e5835d35-c298-4ec2-817d-bd0615140513)
 
-### Sources de données
+### Data Sources
 
-Afin que PostgreSQL ne rentre pas en conflit avec Qgis, il faut vérifier que la case "Évaluer les valeurs par défaut depuis le fournisseur de données" est bien cochée.
+To prevent PostgreSQL from conflicting with Qgis, make sure the "Evaluate default values from provider" box is checked.
 
-Projet > Propriétés > Sources de données : Cocher "Évaluer les valeurs par défaut depuis le fournisseur de données"
+Project > Properties > Data Sources: Check "Evaluate default values from provider"
 
 ![datasources](https://github.com/user-attachments/assets/e722e1dc-c09f-481c-b468-c987f033fb73)
 
 
 ## Styles
 
-Il est impératif de changer le style des couches que l'on vient d'intégrer à Qgis. Pour cela :
+It is imperative to change the style of the layers we just added to Qgis. To do this:
 
-* Clique-droit sur la couche Compositions > Propriétés > Style > Charger le style...
-* Dans le dialogue qui s'ouvre Charger le style :  From file ; Fichier - Cliquer sur les trois petits points ... et sélectionner /Styles/Compositions.qml
+* Right-click on the Compositions layer > Properties > Style > Load Style...
+* In the Load Style dialog that opens: From file; File - Click on the three little dots ... and select /Styles/Compositions.qml
 
 ![Styles](https://github.com/user-attachments/assets/9dd40fe0-aed6-4db6-b70c-201c5202c5d1)
 
 
-Sauvegarder le style dans la base de données :
+Save the style in the database:
 
-* Clique-droit sur la couche > Propriétés > Style > Enregistrer par défaut > Datasource Database
+* Right-click on the layer > Properties > Style > Save as Default > Datasource Database
 
 ![Save style in DB](https://github.com/user-attachments/assets/b7e532ba-6c1c-43c3-bced-dd69b7220fb4)
 
-## Macro Qgis
-Pour pouvoir éditer la couche Compositions, il est nécessaire d'ajouter une macro à Qgis.
+## Qgis Macro
+To be able to edit the Compositions layer, it is necessary to add a macro to Qgis.
 
-* Il faut d'abord les activer dans Préférences > Options > Général > Activer les macros : Toujours.
+* First, you need to enable them in Preferences > Options > General > Enable macros: Always.
 
-* Dans Projet > Propriétés > Macros, copier le contenu du fichier Routes/Codes/macro_qgis.py.
+* In Project > Properties > Macros, copy the contents of the file Routes/Codes/macro_qgis.py.
 
-* Changer les deux variables "db_name=<nom_de_la_bd>" et "group=<nom_du_groupe_où_se_trouve_compositions>"
-
-
-Exemple de groupe :
-
-_Cela permet de remettre la couche au bon endroit, ce n'est pas essentiel, mais bien pratique._
-
-Vérifier qu'elle fonctionne correctement en réouvrant Qgis. La table d'attributs de la couche compositions devrait s'ouvrir.
+* Change the two variables "db_name=<database_name>" and "group=<name_of_the_group_where_compositions_is>"
 
 
+Example of a group:
 
-## Erreurs
+_This allows to put the layer back in the right place, it's not essential, but very convenient._
 
-Il est possible de faire tourner une requête sql en arrière-plan, afin de mettre en lumière les erreurs possibles de compositions :
+Verify that it works correctly by reopening Qgis. The attribute table of the compositions layer should open.
 
-![Erreur](https://github.com/user-attachments/assets/0c2eb1d6-c3fe-4d1c-a264-f4e70b30bb43)
 
-_(le segments 7104 est mal accroché au 7099, un erreur est alors signalée)._
 
-* Vue > Panneaux > Explorateur.
-* Dérouler l'onglet PostgreSQL, puis clique-droit sur la base de données > Exécuter le SQL
-* Copier/coller le contenu du fichier Routes/Codes/snapwarns.sql puis Exécuter.
-* Charger en tant que nouvelle couche (changer le nom, cocher Colonne(s) avec des valeurs uniques : segid, cocher Colonne géométrique : geom).
+## Errors
+
+It is possible to run an SQL query in the background to highlight possible composition errors:
+
+![Error](https://github.com/user-attachments/assets/0c2eb1d6-c3fe-4d1c-a264-f4e70b30bb43)
+
+_(segment 7104 is poorly connected to 7099, an error is then reported)._
+
+* View > Panels > Browser.
+* Expand the PostgreSQL tab, then right-click on the database > Execute SQL
+* Copy/paste the contents of the file Routes/Codes/snapwarns.sql then Execute.
+* Load as new layer (change the name, check Column(s) with unique values: segid, check Geometry column: geom).
 
 ![Snapwarns](https://github.com/user-attachments/assets/f35d3182-3d42-4cf6-8dfa-2204b175e6d8)

@@ -10,6 +10,7 @@ En cas de problème :
 * Exporter les couches : 
 
 Ouvrir la console python de Qgis, cliquer sur Afficher l'éditeur et ouvrir le script /Codes/Export_with_ogr.py
+
 :heavy_exclamation_mark: _Bien penser à changer les quatre variables du début !_
 
 Exécuter. 

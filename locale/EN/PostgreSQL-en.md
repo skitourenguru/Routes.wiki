@@ -4,7 +4,7 @@ In case of problems, it is possible to quickly replace the Segments and Composit
 
 ## Windows
 
-* In Pgadmin4 or in Qgis > Explorer > PostgreSQL > <database name> > Right-click > Execute SQL
+* In Pgadmin4 or in Qgis > Explorer > PostgreSQL > "db_name" > Right-click > Execute SQL
 
 ````
 

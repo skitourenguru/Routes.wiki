@@ -12,6 +12,8 @@ Bei Problemen:
 
 Öffnen Sie die Python-Konsole in Qgis, klicken Sie auf "Editor anzeigen" und öffnen Sie das Skript /Codes/Export_with_ogr.py
 
+:heavy_exclamation_mark: _Denken Sie daran, die vier Variablen am Anfang zu ändern!_
+
 Ausführen.
 
 * Im Verzeichnis können Sie `gitk` ausführen, um zu überprüfen, ob die geänderten oder hinzugefügten Routen korrekt sind.

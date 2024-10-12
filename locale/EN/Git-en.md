@@ -11,6 +11,8 @@ In case of problem:
 
 Open the Qgis python console, click on Show editor and open the script /Codes/Export_with_ogr.py
 
+:heavy_exclamation_mark: _Remember to change the four variables at the beginning!!_
+
 Execute.
 
 * In the directory, you can do `gitk` to check that the modified or added routes correspond correctly.

@@ -1,6 +1,6 @@
 # Installation (Windows 10) :
 
-# Prérequis
+## Prérequis
 
 * Qgis
 * Git

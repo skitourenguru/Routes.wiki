@@ -4,7 +4,7 @@ Bei Problemen ist es möglich, die Segments- und Compositions-Schichten der Date
 
 ## Windows
 
-* In Pgadmin4 oder in Qgis > Explorer > PostgreSQL > <Datenbankname> > Rechtsklick > SQL ausführen
+* In Pgadmin4 oder in Qgis > Explorer > PostgreSQL > "Datenbankname" > Rechtsklick > SQL ausführen
 
 ````
 

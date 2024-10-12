@@ -4,7 +4,7 @@ En cas de problème, il est possible de remplacer rapidement les couches Segment
 
 ## Windows
 
-* Dans Pgadmin4 ou dans Qgis > Explorateur > PostgreSQL > <nom de la BD> > Clique-droit > Éxécuter le SQL
+* Dans Pgadmin4 ou dans Qgis > Explorateur > PostgreSQL > <nom de la BD>` > Clique-droit > Éxécuter le SQL
 
 ````
 

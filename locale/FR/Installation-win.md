@@ -199,11 +199,17 @@ Sauvegarder le style dans la base de données :
 ![Save style in DB](https://github.com/user-attachments/assets/b7e532ba-6c1c-43c3-bced-dd69b7220fb4)
 
 ## Macro Qgis
+
 Pour pouvoir éditer la couche Compositions, il est nécessaire d'ajouter une macro à Qgis.
 
 * Il faut d'abord les activer dans Préférences > Options > Général > Activer les macros : Toujours.
 
-* Dans Projet > Propriétés > Macros, copier le contenu du fichier Routes/Codes/macro_qgis.py puis OK.
+* Dans Projet > Propriétés > Macros, copier le contenu du fichier Routes/Codes/macro_qgis.py.
+
+* Modifier les deux premières variables (**db_name** et **group**).
+
+- _group correspond au groupe dans lequel la couche Compositions est insérée dans l'interface Couches de Qgis (à gauche). Cela permet de remettre la couche au même endroit à chaque fois._
+
 
 Vérifier qu'elle fonctionne correctement en réouvrant Qgis. La table d'attributs de la couche compositions devrait s'ouvrir.
 

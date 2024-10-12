@@ -5,8 +5,7 @@
 * Qgis
 * Git
 * [Gdal](https://trac.osgeo.org/osgeo4w/)
-
-Télécharger le répertoire Routes de skitourenguru :
+* Télécharger le répertoire Routes de skitourenguru :
 
 _Dans la barre de recherche Windows - cmd : Invite de commande._
 

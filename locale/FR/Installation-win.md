@@ -6,8 +6,6 @@
 * Git
 * [Gdal](https://trac.osgeo.org/osgeo4w/)
 
-Avoir un compte Github et demander un accès à [Skitourenguru](https://github.com/skitourenguru)
-
 Télécharger le répertoire Routes de skitourenguru :
 
 _Dans la barre de recherche Windows - cmd : Invite de commande._

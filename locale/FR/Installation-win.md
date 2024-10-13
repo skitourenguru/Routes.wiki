@@ -27,7 +27,8 @@ Choisir PostgreSQL Version 16.4, Windows x86-64.
 * Choisir PostgreSQL 16 > suivant.
 * Choisir Spatial Extensions > Postgis 3.4 ...
 
-![Installation_postgis](https://github.com/user-attachments/assets/16838f1f-8170-4289-a4b3-08c87d5eadf2)
+![Installation_postgis](https://github.com/user-attachments/assets/85136a20-ca6e-4e2b-90b6-0305cc6debb4)
+
 
 
 ### Pgadmin4
@@ -36,7 +37,8 @@ Ouvrir Pgadmin4, cliquer sur Serveur :
 
 Renseigner le mot de passe donné plus haut ("postgres").
 
-![Connect_to_server](https://github.com/user-attachments/assets/2e4e8f4e-31c3-4a98-a3fd-0a8cf96b37a0)
+![Connect_to_server](https://github.com/user-attachments/assets/2ab42df4-4ff8-41a0-a617-813c09fb8b1a)
+
 
 Créer une base de données :
 
@@ -50,7 +52,7 @@ Pour ce projet, au moins trois couches doivent être présentes dans la base de 
 
 * Dans Pgadmin4 :
 
-Ouvrir un Éditeur de requête  ![Query Tool](https://github.com/user-attachments/assets/98c81e6a-cc50-4a23-a265-d993a567a288) :
+Ouvrir un Éditeur de requête  ![Query_tool](https://github.com/user-attachments/assets/7f05f36a-67a2-4eff-b938-a9f1bd09f58d) :
 
 ````
 CREATE EXTENSION IF NOT EXISTS postgis;
@@ -147,7 +149,7 @@ _(Attention, l'insertion peut prendre quelques dizaines de minutes.)_
 
 ## Déclencheurs (Triggers)
 
-Ouvrir un Éditeur de requêtes ![Query Tool](https://github.com/user-attachments/assets/98c81e6a-cc50-4a23-a265-d993a567a288) :
+Ouvrir un Éditeur de requêtes :
 
 Ouvrir un à un les fichiers présents dans Routes/Codes/Triggers. Éxécuter à chaque fois la requête (f5).
 
@@ -155,7 +157,8 @@ Vérifier que les déclencheurs sont bien actifs.
 
 Clique-droit sur la table > Rafraichir
 
-![Triggers](https://github.com/user-attachments/assets/c8afe997-c2f7-458c-be7f-552ff1efee24)
+![Trigger_pgadmin](https://github.com/user-attachments/assets/96203336-3688-467a-84f8-820771763da5)
+
 
 # Ajouter les couches dans Qgis
 
@@ -165,13 +168,15 @@ Pour insérer les couches présentes dans la base de données dans Qgis :
 
 * Dans l'onglet Connexions > Nouveau :
 
-![Capture d’écran du 2024-10-11 17-33-24](https://github.com/user-attachments/assets/5a7bc86c-4ae9-4665-80a3-34f402656ada)
+![Create_postgis_connexion](https://github.com/user-attachments/assets/c65a92c1-bb1b-4309-9f33-2cbc257c5e92)
+
 
 * Connecter
 
 * Dérouler ensuite les couches sous "public", et ajouter Segments et Compositions.
 
-![PostgisLayers](https://github.com/user-attachments/assets/e5835d35-c298-4ec2-817d-bd0615140513)
+![PostgisLayers](https://github.com/user-attachments/assets/d0c1bb09-920e-4789-a08b-50a81c1879d5)
+
 
 ### Sources de données
 
@@ -179,7 +184,8 @@ Afin que PostgreSQL ne rentre pas en conflit avec Qgis, il faut vérifier que la
 
 Projet > Propriétés > Sources de données : Cocher "Évaluer les valeurs par défaut depuis le fournisseur de données"
 
-![datasources](https://github.com/user-attachments/assets/e722e1dc-c09f-481c-b468-c987f033fb73)
+
+![Data_provider_qgis](https://github.com/user-attachments/assets/f2b0005c-a281-4a94-9277-8117e20290aa)
 
 
 ## Styles
@@ -189,14 +195,16 @@ Il est impératif de changer le style des couches que l'on vient d'intégrer à 
 * Clique-droit sur la couche Compositions > Propriétés > Style > Charger le style...
 * Dans le dialogue qui s'ouvre Charger le style :  From file ; Fichier - Cliquer sur les trois petits points ... et sélectionner /Styles/Compositions.qml
 
-![Styles](https://github.com/user-attachments/assets/9dd40fe0-aed6-4db6-b70c-201c5202c5d1)
+
+![Styles](https://github.com/user-attachments/assets/04c0c269-3766-4ecf-9b05-e46fe05c97f7)
 
 
 Sauvegarder le style dans la base de données :
 
 * Clique-droit sur la couche > Propriétés > Style > Enregistrer par défaut > Datasource Database
 
-![Save style in DB](https://github.com/user-attachments/assets/b7e532ba-6c1c-43c3-bced-dd69b7220fb4)
+![Save_style_qgis](https://github.com/user-attachments/assets/b67eb82a-eb2d-4e7c-a244-87fc9a66703c)
+
 
 ## Macro Qgis
 
@@ -210,7 +218,8 @@ Pour pouvoir éditer la couche Compositions, il est nécessaire d'ajouter une ma
 
 _group correspond au groupe dans lequel la couche Compositions est insérée dans l'interface Couches de Qgis (à gauche). Cela permet de remettre la couche au même endroit à chaque fois. Mettre ce même nom dans la macro - ici postgres._
 
-![Group_Qgis_layers](https://github.com/user-attachments/assets/a0b4ffff-89ba-4338-b228-e76826813f47)
+![Group_Qgis_layers](https://github.com/user-attachments/assets/9306b562-b780-4b5a-a83d-304f08b929c3)
+
 
 
 Vérifier qu'elle fonctionne correctement en réouvrant Qgis. La table d'attributs de la couche compositions devrait s'ouvrir.
@@ -220,7 +229,8 @@ Vérifier qu'elle fonctionne correctement en réouvrant Qgis. La table d'attribu
 
 Il est possible de faire tourner une requête sql en arrière-plan, afin de mettre en lumière les erreurs possibles de compositions :
 
-![Erreur](https://github.com/user-attachments/assets/0c2eb1d6-c3fe-4d1c-a264-f4e70b30bb43)
+![Bad_snap_Warn](https://github.com/user-attachments/assets/3de63e4b-1213-4d60-8264-2fff283b0a36)
+
 
 _(le segments 7104 est mal accroché au 7099, un erreur est alors signalée)._
 
@@ -229,4 +239,5 @@ _(le segments 7104 est mal accroché au 7099, un erreur est alors signalée)._
 * Copier/coller le contenu du fichier Routes/Codes/snapwarns.sql puis Exécuter.
 * Charger en tant que nouvelle couche (changer le nom, cocher Colonne(s) avec des valeurs uniques : segid, cocher Colonne géométrique : geom).
 
-![Snapwarns](https://github.com/user-attachments/assets/f35d3182-3d42-4cf6-8dfa-2204b175e6d8)
+![Snapwarns](https://github.com/user-attachments/assets/a0de41c4-4679-4827-8d40-747cc29bf498)
+

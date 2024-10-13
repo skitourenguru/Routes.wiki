@@ -6,7 +6,6 @@
 * Git
 * [Gdal](https://trac.osgeo.org/osgeo4w/)
 
-Ein Github-Konto haben und Zugang zu [Skitourenguru](https://github.com/skitourenguru) anfordern
 
 Das Verzeichnis Routes von Skitourenguru herunterladen:
 
@@ -30,7 +29,7 @@ PostgreSQL Version 16.4, Windows x86-64 auswählen.
 * PostgreSQL 16 > Weiter auswählen.
 * Spatial Extensions > Postgis 3.4 ... auswählen.
 
-![Installation_postgis](https://github.com/user-attachments/assets/16838f1f-8170-4289-a4b3-08c87d5eadf2)
+![Installation_postgis](https://github.com/user-attachments/assets/85136a20-ca6e-4e2b-90b6-0305cc6debb4)
 
 ### Pgadmin4
 
@@ -38,7 +37,7 @@ Pgadmin4 öffnen, auf Server klicken:
 
 Das oben angegebene Passwort ("postgres") eingeben.
 
-![Connect_to_server](https://github.com/user-attachments/assets/2e4e8f4e-31c3-4a98-a3fd-0a8cf96b37a0)
+![Connect_to_server](https://github.com/user-attachments/assets/2ab42df4-4ff8-41a0-a617-813c09fb8b1a)
 
 Eine Datenbank erstellen:
 
@@ -52,8 +51,7 @@ Für dieses Projekt müssen mindestens drei Ebenen in der Datenbank vorhanden se
 
 * In Pgadmin4:
 
-Einen Abfrage-Editor öffnen ![Query Tool](https://github.com/user-attachments/assets/98c81e6a-cc50-4a23-a265-d993a567a288):
-
+Einen Abfrage-Editor öffnen ![Query_tool](https://github.com/user-attachments/assets/7f05f36a-67a2-4eff-b938-a9f1bd09f58d) :
 
 ````
 CREATE EXTENSION IF NOT EXISTS postgis;
@@ -157,7 +155,7 @@ Die Dateien in Routes/Codes/Triggers nacheinander öffnen. Jedes Mal die Abfrage
 
 Rechtsklick auf die Tabelle > Aktualisieren
 
-![Triggers](https://github.com/user-attachments/assets/c8afe997-c2f7-458c-be7f-552ff1efee24)
+![Trigger_pgadmin](https://github.com/user-attachments/assets/96203336-3688-467a-84f8-820771763da5)
 
 # Ebenen zu Qgis hinzufügen
 
@@ -167,13 +165,13 @@ Um die in der Datenbank vorhandenen Ebenen in Qgis einzufügen:
 
 * Im Verbindungen-Tab > Neu:
 
-![Capture d’écran du 2024-10-11 17-33-24](https://github.com/user-attachments/assets/5a7bc86c-4ae9-4665-80a3-34f402656ada)
+![Create_postgis_connexion](https://github.com/user-attachments/assets/c65a92c1-bb1b-4309-9f33-2cbc257c5e92)
 
 * Verbinden
 
 * Dann die Ebenen unter "public" erweitern und Segmente und Zusammensetzungen hinzufügen.
 
-![PostgisLayers](https://github.com/user-attachments/assets/e5835d35-c298-4ec2-817d-bd0615140513)
+![PostgisLayers](https://github.com/user-attachments/assets/d0c1bb09-920e-4789-a08b-50a81c1879d5)
 
 ### Datenquellen
 
@@ -181,7 +179,7 @@ Damit PostgreSQL nicht mit Qgis in Konflikt gerät, muss sichergestellt werden, 
 
 Projekt > Eigenschaften > Datenquellen: "Standardwerte vom Datenanbieter auswerten" aktivieren
 
-![datasources](https://github.com/user-attachments/assets/e722e1dc-c09f-481c-b468-c987f033fb73)
+![Data_provider_qgis](https://github.com/user-attachments/assets/f2b0005c-a281-4a94-9277-8117e20290aa)
 
 ## Stile
 
@@ -190,13 +188,13 @@ Es ist zwingend erforderlich, den Stil der Ebenen zu ändern, die gerade in Qgis
 * Rechtsklick auf die Ebene Zusammensetzungen > Eigenschaften > Stil > Stil laden...
 * Im sich öffnenden Dialogfeld Stil laden: Aus Datei; Datei - Auf die drei kleinen Punkte klicken ... und /Styles/Compositions.qml auswählen
 
-![Styles](https://github.com/user-attachments/assets/9dd40fe0-aed6-4db6-b70c-201c5202c5d1)
+![Styles](https://github.com/user-attachments/assets/04c0c269-3766-4ecf-9b05-e46fe05c97f7)
 
 Den Stil in der Datenbank speichern:
 
 * Rechtsklick auf die Ebene > Eigenschaften > Stil > Als Standard speichern > Datasource Database
 
-![Save style in DB](https://github.com/user-attachments/assets/b7e532ba-6c1c-43c3-bced-dd69b7220fb4)
+![Save_style_qgis](https://github.com/user-attachments/assets/b67eb82a-eb2d-4e7c-a244-87fc9a66703c)
 
 ## Qgis-Makro
 
@@ -204,15 +202,21 @@ Um die Ebene Zusammensetzungen bearbeiten zu können, muss ein Makro zu Qgis hin
 
 * Zuerst in Einstellungen > Optionen > Allgemein > Makros aktivieren: Immer.
 
-* In Projekt > Eigenschaften > Makros den Inhalt der Datei Routes/Codes/macro_qgis.py kopieren und dann OK.
+*  Projekt > Eigenschaften > Makros und kopieren Sie den Inhalt der Datei Routes/Codes/macro_qgis.py.
 
-Überprüfen, ob es korrekt funktioniert, indem Qgis neu geöffnet wird. Die Attributtabelle der Ebene Zusammensetzungen sollte sich öffnen.
+* Ändern Sie die ersten beiden Variablen (**db_name** und **group**).
+
+_group entspricht der Gruppe, in der die Ebene Compositions in der Qgis-Ebenenoberfläche (links) eingefügt ist. Dies ermöglicht es, die Ebene jedes Mal an dieselbe Stelle zu setzen. Geben Sie denselben Namen in das Makro ein - hier postgres._
+
+![Group_Qgis_layers](https://github.com/user-attachments/assets/9306b562-b780-4b5a-a83d-304f08b929c3)
+
+Überprüfen Sie, ob es korrekt funktioniert, indem Sie Qgis erneut öffnen. Die Attributtabelle der Ebene "Zusammensetzungen" sollte sich öffnen.
 
 ## Fehler
 
 Es ist möglich, eine SQL-Abfrage im Hintergrund auszuführen, um mögliche Zusammensetzungsfehler hervorzuheben:
 
-![Erreur](https://github.com/user-attachments/assets/0c2eb1d6-c3fe-4d1c-a264-f4e70b30bb43)
+![Bad_snap_Warn](https://github.com/user-attachments/assets/3de63e4b-1213-4d60-8264-2fff283b0a36)
 
 _(Das Segment 7104 ist falsch an 7099 angehängt, ein Fehler wird dann gemeldet)._
 
@@ -221,4 +225,4 @@ _(Das Segment 7104 ist falsch an 7099 angehängt, ein Fehler wird dann gemeldet)
 * Den Inhalt der Datei Routes/Codes/snapwarns.sql kopieren und einfügen, dann Ausführen.
 * Als neue Ebene laden (Namen ändern, Spalte(n) mit eindeutigen Werten: segid, Geometriespalte: geom ankreuzen).
 
-![Snapwarns](https://github.com/user-attachments/assets/f35d3182-3d42-4cf6-8dfa-2204b175e6d8)
+![Snapwarns](https://github.com/user-attachments/assets/a0de41c4-4679-4827-8d40-747cc29bf498)

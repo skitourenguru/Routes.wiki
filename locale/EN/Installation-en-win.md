@@ -6,7 +6,6 @@
 * Git
 * [Gdal](https://trac.osgeo.org/osgeo4w/)
 
-Have a Github account and request access to [Skitourenguru](https://github.com/skitourenguru)
 
 Download the Routes repository from skitourenguru:
 
@@ -30,7 +29,7 @@ Choose PostgreSQL Version 16.4, Windows x86-64.
 * Choose PostgreSQL 16 > Next.
 * Choose Spatial Extensions > Postgis 3.4 ...
 
-![Installation_postgis](https://github.com/user-attachments/assets/16838f1f-8170-4289-a4b3-08c87d5eadf2)
+![Installation_postgis](https://github.com/user-attachments/assets/85136a20-ca6e-4e2b-90b6-0305cc6debb4)
 
 
 ### Pgadmin4
@@ -39,7 +38,7 @@ Open Pgadmin4, click on Server:
 
 Enter the password given earlier ("postgres").
 
-![Connect_to_server](https://github.com/user-attachments/assets/2e4e8f4e-31c3-4a98-a3fd-0a8cf96b37a0)
+![Connect_to_server](https://github.com/user-attachments/assets/2ab42df4-4ff8-41a0-a617-813c09fb8b1a)
 
 Create a database:
 
@@ -53,8 +52,7 @@ For this project, at least three layers must be present in the database.
 
 * In Pgadmin4:
 
-Open a Query Editor ![Query Tool](https://github.com/user-attachments/assets/98c81e6a-cc50-4a23-a265-d993a567a288):
-
+Open a Query Editor ![Query_tool](https://github.com/user-attachments/assets/7f05f36a-67a2-4eff-b938-a9f1bd09f58d) :
 ````
 CREATE EXTENSION IF NOT EXISTS postgis;
 CREATE EXTENSION IF NOT EXISTS postgis_raster;
@@ -168,7 +166,7 @@ Verify that the triggers are active.
 
 Right-click on the table > Refresh
 
-![Triggers](https://github.com/user-attachments/assets/c8afe997-c2f7-458c-be7f-552ff1efee24)
+![Trigger_pgadmin](https://github.com/user-attachments/assets/96203336-3688-467a-84f8-820771763da5)
 
 # Add layers in Qgis
 
@@ -178,13 +176,13 @@ To insert the layers present in the database into Qgis:
 
 * In the Connections tab > New:
 
-![Screenshot of 2024-10-11 17-33-24](https://github.com/user-attachments/assets/5a7bc86c-4ae9-4665-80a3-34f402656ada)
+![Create_postgis_connexion](https://github.com/user-attachments/assets/c65a92c1-bb1b-4309-9f33-2cbc257c5e92)
 
 * Connect
 
 * Then expand the layers under "public", and add Segments and Compositions.
 
-![PostgisLayers](https://github.com/user-attachments/assets/e5835d35-c298-4ec2-817d-bd0615140513)
+![PostgisLayers](https://github.com/user-attachments/assets/d0c1bb09-920e-4789-a08b-50a81c1879d5)
 
 ### Data Sources
 
@@ -192,7 +190,7 @@ To prevent PostgreSQL from conflicting with Qgis, make sure the "Evaluate defaul
 
 Project > Properties > Data Sources: Check "Evaluate default values from provider"
 
-![datasources](https://github.com/user-attachments/assets/e722e1dc-c09f-481c-b468-c987f033fb73)
+![Data_provider_qgis](https://github.com/user-attachments/assets/f2b0005c-a281-4a94-9277-8117e20290aa)
 
 
 ## Styles
@@ -202,14 +200,14 @@ It is imperative to change the style of the layers we just added to Qgis. To do 
 * Right-click on the Compositions layer > Properties > Style > Load Style...
 * In the Load Style dialog that opens: From file; File - Click on the three little dots ... and select /Styles/Compositions.qml
 
-![Styles](https://github.com/user-attachments/assets/9dd40fe0-aed6-4db6-b70c-201c5202c5d1)
+![Styles](https://github.com/user-attachments/assets/04c0c269-3766-4ecf-9b05-e46fe05c97f7)
 
 
 Save the style in the database:
 
 * Right-click on the layer > Properties > Style > Save as Default > Datasource Database
 
-![Save style in DB](https://github.com/user-attachments/assets/b7e532ba-6c1c-43c3-bced-dd69b7220fb4)
+![Save_style_qgis](https://github.com/user-attachments/assets/b67eb82a-eb2d-4e7c-a244-87fc9a66703c)
 
 ## Qgis Macro
 To be able to edit the Compositions layer, it is necessary to add a macro to Qgis.
@@ -220,20 +218,17 @@ To be able to edit the Compositions layer, it is necessary to add a macro to Qgi
 
 * Change the two variables "db_name=<database_name>" and "group=<name_of_the_group_where_compositions_is>"
 
+_group corresponds to the group in which the Compositions layer is inserted in the Qgis Layers interface (on the left). This allows the layer to be put back in the same place each time. Put this same name in the macro - here postgres._
 
-Example of a group:
-
-_This allows to put the layer back in the right place, it's not essential, but very convenient._
+![Group_Qgis_layers](https://github.com/user-attachments/assets/9306b562-b780-4b5a-a83d-304f08b929c3)
 
 Verify that it works correctly by reopening Qgis. The attribute table of the compositions layer should open.
-
-
 
 ## Errors
 
 It is possible to run an SQL query in the background to highlight possible composition errors:
 
-![Error](https://github.com/user-attachments/assets/0c2eb1d6-c3fe-4d1c-a264-f4e70b30bb43)
+![Bad_snap_Warn](https://github.com/user-attachments/assets/3de63e4b-1213-4d60-8264-2fff283b0a36)
 
 _(segment 7104 is poorly connected to 7099, an error is then reported)._
 
@@ -242,4 +237,4 @@ _(segment 7104 is poorly connected to 7099, an error is then reported)._
 * Copy/paste the contents of the file Routes/Codes/snapwarns.sql then Execute.
 * Load as new layer (change the name, check Column(s) with unique values: segid, check Geometry column: geom).
 
-![Snapwarns](https://github.com/user-attachments/assets/f35d3182-3d42-4cf6-8dfa-2204b175e6d8)
+![Snapwarns](https://github.com/user-attachments/assets/a0de41c4-4679-4827-8d40-747cc29bf498)

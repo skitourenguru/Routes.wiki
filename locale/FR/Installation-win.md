@@ -221,7 +221,6 @@ _group correspond au groupe dans lequel la couche Compositions est insérée dan
 ![Group_Qgis_layers](https://github.com/user-attachments/assets/9306b562-b780-4b5a-a83d-304f08b929c3)
 
 
-
 Vérifier qu'elle fonctionne correctement en réouvrant Qgis. La table d'attributs de la couche compositions devrait s'ouvrir.
 
 
@@ -240,4 +239,3 @@ _(le segments 7104 est mal accroché au 7099, un erreur est alors signalée)._
 * Charger en tant que nouvelle couche (changer le nom, cocher Colonne(s) avec des valeurs uniques : segid, cocher Colonne géométrique : geom).
 
 ![Snapwarns](https://github.com/user-attachments/assets/a0de41c4-4679-4827-8d40-747cc29bf498)
-

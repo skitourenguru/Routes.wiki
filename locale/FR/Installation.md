@@ -168,7 +168,8 @@ Pour insérer les couches présentes dans la base de données dans Qgis :
 * Connecter
 * Dérouler ensuite les couches sous "public", et ajouter Segments et Compositions.
 
-![PostgisLayers](https://github.com/user-attachments/assets/e5835d35-c298-4ec2-817d-bd0615140513)
+![PostgisLayers](https://github.com/user-attachments/assets/b6da1fa6-2218-481c-a7fe-07dcf17fffa9)
+
 
 ### Sources de données
 

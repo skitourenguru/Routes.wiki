@@ -1,94 +1,224 @@
+# Voraussetzungen
+
+
+Laden Sie das Routes-Repository von skitourenguru herunter:
+
+````
+git clone https://github.com/skitourenguru/Routes.git
+````
+
 # Installation (Ubuntu 24.04):
 
-* Postgresql
+* PostgreSQL
 
 `sudo apt install postgresql`
-* Postgis
+
+* PostGIS
 
 `sudo apt install postgis`
-* Pgadmin4
+
+* pgAdmin 4
 
 https://www.pgadmin.org/download/pgadmin-4-apt/
 
 ## Konfiguration:
-### Postgresql
+### PostgreSQL
 
 In einem Terminal:
 
 `sudo -u postgres psql`
 
-* Ein psql-Befehlsfenster öffnet sich. Führen Sie die folgende Abfrage aus:
+* Eine psql-Eingabeaufforderung öffnet sich. Führen Sie die folgende Abfrage aus:
 
-`ALTER USER postgres WITH ENCRYTED PASSWORD 'postgres';`
+`ALTER USER postgres WITH ENCRYPTED PASSWORD 'postgres';`
 
-(Hier gehen wir davon aus, dass die Nutzung dieser Datenbank rein lokal erfolgt; andernfalls wäre ein starkes Passwort erforderlich.)
+_(Wir gehen hier davon aus, dass diese Datenbank nur lokal verwendet wird, andernfalls sollte ein starkes Passwort erstellt werden.)_
 
-* Befehlsfenster verlassen:
+
+* Verlassen Sie die Eingabeaufforderung:
 
 `\q`
 
-***
-### Pgadmin4
 
-Pgadmin4 öffnen und dann einen Server erstellen:
+### pgAdmin 4
 
-Einen Namen wählen und das Verbindungsfeld wie folgt ausfüllen (das Passwort ist das oben definierte):
+Öffnen Sie pgAdmin 4 und erstellen Sie dann einen Server:
 
-![Verbindungsregeln anwenden](https://github.com/user-attachments/assets/f82a5c47-a42c-40a4-8bb9-78de7a358dcc)
+Wählen Sie einen Namen und füllen Sie die Registerkarte Verbindung wie folgt aus (das Passwort ist das oben definierte):
 
-Eine Datenbank erstellen (Auf den neuen Server klicken, dann mit der rechten Maustaste auf Datenbanken > Erstellen).
+![New_server_pgadmin](https://github.com/user-attachments/assets/03697e87-f89c-47d5-afd8-5ab06e97ba92)
 
-Eine Erweiterung erstellen (mit der rechten Maustaste auf Erweiterungen > Erstellen > postgis auswählen).
 
-## Ebenen einfügen
-Für dieses Projekt müssen mindestens drei Ebenen in der Datenbank vorhanden sein. Vom Terminal aus:
+Erstellen Sie eine Datenbank (Klicken Sie auf den neuen Server, dann Rechtsklick auf Datenbanken > Erstellen).
 
-1. Segmente und Zusammensetzungen:
+## Einfügen der Ebenen
+Für dieses Projekt müssen mindestens drei Ebenen in der Datenbank vorhanden sein.
 
-`ogr2ogr -f PostgreSQL "PG:user=postgres password=postgres dbname=<Datenbankname>" /Pfad/zur/Ebene`
+### Segmente und Kompositionen:
 
-2. Ein DEM:
+* In pgAdmin 4:
 
-`raster2pgsql -t auto -I /Pfad/zum/dem.tif public.dem | psql -d <Datenbankname> -U <Benutzername>`
+````
+CREATE EXTENSION IF NOT EXISTS postgis;
+CREATE EXTENSION IF NOT EXISTS postgis_raster;
+
+CREATE TABLE public.compositions
+(
+    id serial NOT NULL,
+    start text,
+    stop text,
+    routes text,
+    mdiff integer,
+    importance integer,
+    segments text,
+    massif text,
+    geom geometry (MULTILINESTRING, <SRID>),
+    PRIMARY KEY (id)
+);
+
+ALTER TABLE IF EXISTS public.compositions
+    OWNER to postgres;
+
+CREATE TABLE public.segments
+(
+    id integer,
+    fid serial NOT NULL,
+    importance integer,
+    massif text,
+    geom geometry(LINESTRING, <SRID>),
+    PRIMARY KEY (fid)
+);
+
+ALTER TABLE IF EXISTS public.segments
+    OWNER to postgres;
+````
+:heavy_exclamation_mark:_Denken Sie daran, den SRID zu ändern!_
+
+
+* In einem Terminal:
+
+`ogr2ogr -f PostgreSQL "PG:user=postgres password=postgres dbname=<Datenbankname>" /xxxx/Land/Land_Segments.geojson`
+
+`ogr2ogr -f PostgreSQL "PG:user=postgres password=postgres dbname=<Datenbankname>" /xxxx/Land/Land_Compositions.geojson`
+
+:heavy_exclamation_mark:_Denken Sie daran, den Datenbanknamen und den Pfad zur Datei zu ändern._
+
+* In pgAdmin 4:
+
+````
+ALTER TABLE compositions
+ALTER segments TYPE INTEGER[] USING string_to_array(segments, ',')::int[];
+
+WITH
+    a AS (SELECT compositions.id, st_collect(segments.geom) AS geom
+  FROM compositions, UNNEST(segments) AS iti
+  JOIN segments ON segments.id = iti
+  GROUP BY compositions.id)
+
+ UPDATE compositions
+ SET geom = a.geom
+ FROM a
+ WHERE a.id = compositions.id;
+
+CREATE INDEX compo_index
+ON compositions
+USING GIST (geom);
+
+CREATE INDEX segments_index
+ON compositions
+USING GIST (geom);
+````
+
+### Ein DGM:
+
+````
+raster2pgsql -t auto -I /pfad/zum/dgm.tif public.dgm | psql -d <Datenbankname> -U <Benutzername>
+````
+
+:heavy_exclamation_mark:_Denken Sie daran, den Pfad zum DGM, den Datenbanknamen und den Benutzernamen zu ändern - normalerweise "postgres"._
+
+_(Achtung, das Einfügen kann einige Dutzend Minuten dauern.)_
 
 ## Trigger
 
-Mit der rechten Maustaste auf die Datenbank > Abfrage-Editor
+Rechtsklick auf die Datenbank > Abfrage-Editor
 
-Den Inhalt der Dateien in /Codes/Triggers nacheinander kopieren und einfügen. Die Abfrage jedes Mal ausführen (F5).
+Öffnen Sie nacheinander die Dateien in /Codes/Triggers. Führen Sie jedes Mal die Abfrage aus (F5).
 
-Überprüfen, ob die Trigger aktiv sind.
+Überprüfen Sie, ob die Trigger aktiv sind.
 
-![Trigger](https://github.com/user-attachments/assets/c8afe997-c2f7-458c-be7f-552ff1efee24)
+![Trigger_pgadmin](https://github.com/user-attachments/assets/b6bafa90-e6db-404b-9cdb-53a4a5fa33ba)
 
-# Ebenen zu Qgis hinzufügen
-Um die in der Datenbank vorhandenen Ebenen in Qgis einzufügen:
+
+# Hinzufügen der Ebenen in QGIS
+
+Um die in der Datenbank vorhandenen Ebenen in QGIS einzufügen:
 
 * Ebene > Ebene hinzufügen > PostGIS-Ebenen hinzufügen
-* Im Verbindungen-Tab > Neu:
+* Auf der Registerkarte Verbindungen > Neu:
 
-![Postgis-Verbindung](https://github.com/user-attachments/assets/2b1768de-8c45-4d8f-b540-b00357c7fbe7)
+
+![Create_postgis_connexion](https://github.com/user-attachments/assets/4027c29b-af9e-4b95-8585-930a1f051de5)
+
+
 * Verbindung testen (Benutzername und Passwort eingeben - normalerweise 'postgres' - 'postgres') > OK
 * Verbinden
-* Dann die Ebenen unter "public" erweitern und Segmente und Zusammensetzungen hinzufügen.
+* Erweitern Sie dann die Ebenen unter "public" und fügen Sie Segments und Compositions hinzu.
 
-## Qgis-Makro
-Um die Zusammensetzungsebene bearbeiten zu können, muss ein Makro zu Qgis hinzugefügt werden.
+![PostgisLayers](https://github.com/user-attachments/assets/b6da1fa6-2218-481c-a7fe-07dcf17fffa9)
 
-* Zuerst in Einstellungen > Optionen > Allgemein > Makros aktivieren: Immer.
 
-* In Projekt > Eigenschaften > Makros den Inhalt der Datei /Codes/macro_qgis.py kopieren und dann OK.
+### Datenquellen
 
-Überprüfen, ob es korrekt funktioniert, indem Qgis neu geöffnet wird. Die Attributtabelle der Zusammensetzungsebene sollte sich öffnen.
+Damit PostgreSQL nicht mit QGIS in Konflikt gerät, müssen Sie überprüfen, ob das Kontrollkästchen "Standardwerte vom Datenanbieter auswerten" aktiviert ist.
+
+Projekt > Eigenschaften > Datenquellen: Aktivieren Sie "Standardwerte vom Datenanbieter auswerten"
+
+![datasources](https://github.com/user-attachments/assets/bf479804-dbdc-4f18-a735-53795a151364)
+
+
+
+## Stile
+
+Es ist unbedingt erforderlich, den Stil der Ebenen zu ändern, die wir gerade in QGIS integriert haben. Dazu:
+
+* Rechtsklick auf die Ebene Compositions > Eigenschaften > Stil > Stil laden...
+* Im sich öffnenden Dialog Stil laden: From file ; Datei - Klicken Sie auf die drei kleinen Punkte ... und wählen Sie /Styles/Compositions.qml
+
+![Styles](https://github.com/user-attachments/assets/5c9b9e70-9cc2-49d9-8b6e-2a972e23bc83)
+
+
+
+
+## QGIS-Makro
+Um die Compositions-Ebene bearbeiten zu können, ist es notwendig, ein Makro zu QGIS hinzuzufügen.
+
+* Zuerst müssen Sie sie in Einstellungen > Optionen > Allgemein > Makros aktivieren: Immer.
+
+* In Projekt > Eigenschaften > Makros, kopieren Sie den Inhalt der Datei /Codes/macro_qgis.py
+
+* Ändern Sie die ersten beiden Variablen (**db_name** und **group**)
+
+_group entspricht der Gruppe, in der die Compositions-Ebene in der QGIS-Ebenenoberfläche (links) eingefügt wird. Dies ermöglicht es, die Ebene jedes Mal an dieselbe Stelle zu setzen. Geben Sie denselben Namen im Makro ein - hier postgres._
+
+![Group_Qgis_layers](https://github.com/user-attachments/assets/dddf71fe-fa20-4d7b-89c5-64169898a483)
+
+
+Überprüfen Sie, ob es korrekt funktioniert, indem Sie QGIS neu öffnen. Die Attributtabelle der Compositions-Ebene sollte sich öffnen.
+
+
 
 ## Fehler
-Es ist möglich, eine SQL-Abfrage im Hintergrund auszuführen, um mögliche Zusammensetzungsfehler hervorzuheben:
 
-![Fehler](https://github.com/user-attachments/assets/0c2eb1d6-c3fe-4d1c-a264-f4e70b30bb43)
+Es ist möglich, eine SQL-Abfrage im Hintergrund laufen zu lassen, um mögliche Fehler in den Kompositionen aufzuzeigen:
 
-(Segment 7104 ist falsch an 7099 angehängt, ein Fehler wird dann gemeldet).
+![Bad_snap_Warn](https://github.com/user-attachments/assets/cfa16281-5030-4997-a5c9-10cfe2c1394c)
+
+_(Das Segment 7104 ist schlecht mit 7099 verbunden, ein Fehler wird dann gemeldet)._
 
 * Ansicht > Bedienfelder > Browser.
-* Das PostgreSQL-Tab erweitern, dann mit der rechten Maustaste auf die Datenbank > SQL ausführen
-* Den Inhalt der Datei /Codes/snapwarns.sql kopieren und einfügen, dann Ausführen.
-* Als neue Ebene laden (Namen ändern, Spalte(n) mit eindeutigen Werten: segid, Geometriespalte: geom ankreuzen).
+* Erweitern Sie die PostgreSQL-Registerkarte, dann Rechtsklick auf die Datenbank > SQL ausführen
+* Kopieren/Einfügen Sie den Inhalt der Datei /Codes/snapwarns.sql und führen Sie sie aus.
+* Als neue Ebene laden (Namen ändern, Spalte(n) mit eindeutigen Werten aktivieren: segid, Geometriespalte aktivieren: geom).
+
+![Snapwarns](https://github.com/user-attachments/assets/7739cc0c-9450-482a-9e5d-547d3ad613f3)

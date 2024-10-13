@@ -7,20 +7,20 @@ It is available in French, English, and German (automatic translation).
 
 * Update a composition of segments (a route, therefore), when one of its segments is split into two.
 
-[split.webm](https://github.com/user-attachments/assets/917b11cb-e0ad-4502-ba40-323b5bbaac69)
+[split.webm](https://github.com/user-attachments/assets/87af9ce8-4001-4921-b9a0-393fbf984a69)
 
 * Update a composition of segments when the segments composing it are merged.
 
-[join.webm](https://github.com/user-attachments/assets/5b44ffcd-9405-4472-9c39-3ecafec94bba)
+[join.webm](https://github.com/user-attachments/assets/4bf377f2-e872-4fe1-8e26-f74653cba57b)
 
 * Show composition errors on the fly:
   1. When a segment is incorrectly attached
 
-  [erreur1.webm](https://github.com/user-attachments/assets/6c374e42-a09a-4fb6-b094-84b3246f7fd7)
+  [erreur1.webm](https://github.com/user-attachments/assets/945377dd-2961-43ff-9bcd-8f7b81c7119d)
 
   2. When a route is incorrectly composed.
 
-  [erreur2.webm](https://github.com/user-attachments/assets/c02110f7-c47f-45a0-9339-7a763ac42c2c)
+  [erreur2.webm](https://github.com/user-attachments/assets/b1d56e95-90cd-4a1c-a334-eb33e535fb9f)
 
 ## Objectives
 

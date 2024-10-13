@@ -9,22 +9,23 @@ Il est disponible en français, en anglais et en allemand (traduction automatiqu
 
 * Mettre à jour une composition de segments (un itinéraire, donc), lorsque l'un de ses segments est scindé en deux.
 
-[split.webm](https://github.com/user-attachments/assets/917b11cb-e0ad-4502-ba40-323b5bbaac69)
+[split.webm](https://github.com/user-attachments/assets/87af9ce8-4001-4921-b9a0-393fbf984a69)
 
 
 * Mettre à jour une composition de segments, lorsque des segments la composant sont fusionnés.
 
-[join.webm](https://github.com/user-attachments/assets/5b44ffcd-9405-4472-9c39-3ecafec94bba)
+[join.webm](https://github.com/user-attachments/assets/4bf377f2-e872-4fe1-8e26-f74653cba57b)
 
 
 * Montrer les erreur de compositions à la volée :
 1.   Quand un segment est mal accroché
 
-[erreur1.webm](https://github.com/user-attachments/assets/6c374e42-a09a-4fb6-b094-84b3246f7fd7)
+[erreur1.webm](https://github.com/user-attachments/assets/945377dd-2961-43ff-9bcd-8f7b81c7119d)
+
 
 2.   Quand un itinéraire est mal composé.
 
-[erreur2.webm](https://github.com/user-attachments/assets/c02110f7-c47f-45a0-9339-7a763ac42c2c)
+[erreur2.webm](https://github.com/user-attachments/assets/b1d56e95-90cd-4a1c-a334-eb33e535fb9f)
 
 
 ## Objectifs

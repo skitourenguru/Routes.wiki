@@ -49,7 +49,8 @@ Ouvrir Pgadmin4, puis créer un serveur :
 
 Choisir un nom, et remplir l'onglet connexion comme suit (le mot de passe est celui qu'on a défini ci-dessus) :
 
-![Connexion rules to apply](https://github.com/user-attachments/assets/f82a5c47-a42c-40a4-8bb9-78de7a358dcc)
+![New_server_pgadmin](https://github.com/user-attachments/assets/03697e87-f89c-47d5-afd8-5ab06e97ba92)
+
 
 Créer une base de données (Clique sur le nouveau serveur, puis clique-droit sur base de données > Créer).
 
@@ -149,7 +150,8 @@ Ouvrir un à un les fichiers présents dans /Codes/Triggers. Éxécuter à chaqu
 
 Vérifier que les déclencheurs sont bien actifs.
 
-![Triggers](https://github.com/user-attachments/assets/c8afe997-c2f7-458c-be7f-552ff1efee24)
+![Trigger_pgadmin](https://github.com/user-attachments/assets/b6bafa90-e6db-404b-9cdb-53a4a5fa33ba)
+
 
 # Ajouter les couches dans Qgis
 
@@ -158,7 +160,9 @@ Pour insérer les couches présentes dans la base de données dans Qgis :
 * Couche > Ajouter une couche > Ajouter des couches PostGIS
 * Dans l'onglet Connexions > Nouveau :
 
-![Connexion Postgis](https://github.com/user-attachments/assets/2b1768de-8c45-4d8f-b540-b00357c7fbe7)
+
+![Create_postgis_connexion](https://github.com/user-attachments/assets/4027c29b-af9e-4b95-8585-930a1f051de5)
+
 
 * Tester la connexion (renseigner utilisateur et mot de passe - normalement 'postgres' - 'postgres') > OK
 * Connecter
@@ -172,7 +176,8 @@ Afin que PostgreSQL ne rentre pas en conflit avec Qgis, il faut vérifier que la
 
 Projet > Propriétés > Sources de données : Cocher "Évaluer les valeurs par défaut depuis le fournisseur de données"
 
-![datasources](https://github.com/user-attachments/assets/e722e1dc-c09f-481c-b468-c987f033fb73)
+![datasources](https://github.com/user-attachments/assets/bf479804-dbdc-4f18-a735-53795a151364)
+
 
 
 ## Styles
@@ -182,7 +187,8 @@ Il est impératif de changer le style des couches que l'on vient d'intégrer à 
 * Clique-droit sur la couche Compositions > Propriétés > Style > Charger le style...
 * Dans le dialogue qui s'ouvre Charger le style :  From file ; Fichier - Cliquer sur les trois petits points ... et sélectionner /Styles/Compositions.qml
 
-![Styles](https://github.com/user-attachments/assets/9dd40fe0-aed6-4db6-b70c-201c5202c5d1)
+![Styles](https://github.com/user-attachments/assets/5c9b9e70-9cc2-49d9-8b6e-2a972e23bc83)
+
 
 
 
@@ -191,7 +197,14 @@ Pour pouvoir éditer la couche Compositions, il est nécessaire d'ajouter une ma
 
 * Il faut d'abord les activer dans Préférences > Options > Général > Activer les macros : Toujours.
 
-* Dans Projet > Propriétés > Macros, copier le contenu du fichier /Codes/macro_qgis.py puis OK.
+* Dans Projet > Propriétés > Macros, copier le contenu du fichier /Codes/macro_qgis.py
+
+* Changer les deux premières variable (**db_name** et **group**)
+
+_group correspond au groupe dans lequel la couche Compositions est insérée dans l'interface Couches de Qgis (à gauche). Cela permet de remettre la couche au même endroit à chaque fois. Mettre ce même nom dans la macro - ici postgres._
+
+![Group_Qgis_layers](https://github.com/user-attachments/assets/dddf71fe-fa20-4d7b-89c5-64169898a483)
+
 
 Vérifier qu'elle fonctionne correctement en réouvrant Qgis. La table d'attributs de la couche compositions devrait s'ouvrir.
 
@@ -201,7 +214,7 @@ Vérifier qu'elle fonctionne correctement en réouvrant Qgis. La table d'attribu
 
 Il est possible de faire tourner une requête sql en arrière-plan, afin de mettre en lumière les erreurs possibles de compositions :
 
-![Erreur](https://github.com/user-attachments/assets/0c2eb1d6-c3fe-4d1c-a264-f4e70b30bb43)
+![Bad_snap_Warn](https://github.com/user-attachments/assets/cfa16281-5030-4997-a5c9-10cfe2c1394c)
 
 _(le segments 7104 est mal accroché au 7099, un erreur est alors signalée)._
 
@@ -210,4 +223,5 @@ _(le segments 7104 est mal accroché au 7099, un erreur est alors signalée)._
 * Copier/coller le contenu du fichier /Codes/snapwarns.sql puis Exécuter.
 * Charger en tant que nouvelle couche (changer le nom, cocher Colonne(s) avec des valeurs uniques : segid, cocher Colonne géométrique : geom).
 
-![Snapwarns](https://github.com/user-attachments/assets/f35d3182-3d42-4cf6-8dfa-2204b175e6d8)
+![Snapwarns](https://github.com/user-attachments/assets/7739cc0c-9450-482a-9e5d-547d3ad613f3)
+

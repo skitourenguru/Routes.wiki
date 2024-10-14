@@ -47,6 +47,9 @@ Il n'exite pas, à notre connaissance, de procédure simple, rationnelle et comm
 Pour répondre à ces exigences, nous avons construit une méthode s'appuyant sur PostgreSQL et son extension géographique PostGis, qui se trouve être parfaitement intégré à Qgis.
 Ce choix repose sur la possibilité offerte par PostgreSQL de déclencher des actions en fonction d'un événement (un déclencheur ou trigger en anglais).
 
+Exemple : L'itinéraire A vers B est composé des segments 1, 2, 3. Si le segment 3 est coupé - pour ajouter un nouvel itinéraire -, il est séparé en deux segments : le 3 et un nouveau prenant automatiquement le dernier identifiant disponible (ici 4).
+Les déclencheurs permettent ici de mettre à jour automatiquement la composition de notre itinéraire A vers B en rajoutant le nouveau segment créer après la scission du segment 3. La nouvelle composition sera donc 1,2,3,4.
+
 ## Installation
 
 Pour procéder à l'installation et à la configuration, cliquer [là](https://github.com/skitourenguru/Routes/wiki/Installation) ou sur l'onglet installation.

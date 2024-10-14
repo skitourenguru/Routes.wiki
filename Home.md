@@ -4,6 +4,10 @@
 Ce wiki a pour fonction de présenter une procédure développée afin de numériser un réseau d'itinéraires de ski de randonnée.
 Il est disponible en français, en anglais et en allemand (traduction automatique).
 
+_Note de vocabulaire : un **segment** est la plus petite partie d'un réseau : un vecteur avec un identifiant unique;
+une **composition** est la somme de plusieurs segments, qui peut avoir plusieurs attributs (nom, nom de départ, d'arrivée, etc.), mais doit avoir au minimum un identifiant unique et la liste des segments qui la compose. Dans notre cas, une composition est un itinéraire, mais dans un réseau routier par exemple, une composition serait la route n° tel ;
+un **réseau** est le terme générique recouvrant l'ensemble des segments et des compositions._
+
 ## Ce que cette procédure permet :
 
 
@@ -30,9 +34,18 @@ Il est disponible en français, en anglais et en allemand (traduction automatiqu
 
 ## Objectifs
 
-Nous nous sommes servis de PostgreSQL pour parvenir à ce résultat, notamment pour l'usage de ses déclencheurs, permettant de lancer une action (en l'occurence une requête SQL) en fonction d'un événement.
+Il n'exite pas, à notre connaissance, de procédure simple, rationnelle et commune pour la numérisation d'un réseau (hydrique, routier, etc.) géographique répondant à ces quelques exigences :
 
-_Par exemple : l'itinéraire A vers B est composé des segments 1,2 et 3. Si le segment 2 est coupé, il sera divisé en un segment 2 et un segment 4 (le prochain numéro disponible). La composition de notre itinéraire A vers B sera dès lors 1,2,4 et 3._
+
+* Ne dessiner qu'une fois chaque objet geographique (il a été d'usage, pour créer un nouvel itinéraire, de devoir recopier le début d'un autre, ce qui est pénible et source d'erreurs);
+* Créer une composition dans le logiciel de SIG (il a été essayé de renseigner les compositions dans un tableur, et de créer les itinéraires après coup, ce qui en plus de causer de terribles maux de têtes, laissait passer beaucoup d'erreurs et ne permettait pas d'associer un identifiant fixe à une composition);
+* Pouvoir visualiser une composition directement dans le logiciel de SIG (avec la méthode décrite ci-dessus, seuls les segments étaient visibles);
+* Avoir pour résultat des vecteurs simples (Linestring, i.e. une suite de coordonnées) et non des objets complexes (Multilinestrings, i.e. plusieurs vecteurs - ponctuels ou polygones - associés dans un même objet géographique).
+
+## La solution proposée
+
+Pour répondre à ces exigences, nous avons construit une méthode s'appuyant sur PostgreSQL et son extension géographique PostGis, qui se trouve être parfaitement intégré à Qgis.
+Ce choix repose sur la possibilité offerte par PostgreSQL de déclencher des actions en fonction d'un événement (un déclencheur ou trigger en anglais).
 
 ## Installation
 

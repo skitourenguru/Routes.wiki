@@ -1,15 +1,12 @@
 # Prérequis
 
-* Qgis
-* Git
-
-Avoir un compte Github et demander un accès à [Skitourenguru](https://github.com/skitourenguru)
 
 Télécharger le répertoire Routes de skitourenguru :
 
 ````
 git clone https://github.com/skitourenguru/Routes.git
 ````
+
 # Installation (Ubuntu 24.04) :
 
 * Postgresql
@@ -225,4 +222,3 @@ _(le segments 7104 est mal accroché au 7099, un erreur est alors signalée)._
 * Charger en tant que nouvelle couche (changer le nom, cocher Colonne(s) avec des valeurs uniques : segid, cocher Colonne géométrique : geom).
 
 ![Snapwarns](https://github.com/user-attachments/assets/7739cc0c-9450-482a-9e5d-547d3ad613f3)
-

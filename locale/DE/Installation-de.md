@@ -1,7 +1,7 @@
 # Voraussetzungen
 
-
-Laden Sie das Routes-Repository von skitourenguru herunter:
+* Qgis
+* Laden Sie das Routes-Repository von skitourenguru herunter:
 
 ````
 git clone https://github.com/skitourenguru/Routes.git

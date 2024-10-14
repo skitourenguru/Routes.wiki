@@ -1,7 +1,7 @@
 # Prérequis
 
-
-Télécharger le répertoire Routes de skitourenguru :
+* Qgis
+* Télécharger le répertoire Routes de skitourenguru :
 
 ````
 git clone https://github.com/skitourenguru/Routes.git

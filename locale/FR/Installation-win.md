@@ -171,16 +171,24 @@ Pour insérer les couches présentes dans la base de données dans Qgis :
 
 * Couche > Ajouter une couche > Ajouter des couches PostGIS
 
-* Dans l'onglet Connexions > Nouveau :
+* Dans l'onglet Connexions > Nouveau : 
 
-![Create_postgis_connexion](https://github.com/user-attachments/assets/c65a92c1-bb1b-4309-9f33-2cbc257c5e92)
+![Postgis_New_Connection](https://github.com/user-attachments/assets/f35d6875-d6bb-49bb-8c1d-a11784411958)
 
+* Cliquer sur ![+](https://github.com/user-attachments/assets/f4792752-604b-4f58-91c2-77031a99f202) : 
 
-* Connecter
+* Ajouter un mot de passe principal à Qgis : 
+
+![Global_Password_Qgis](https://github.com/user-attachments/assets/e34d08e9-9324-436a-8063-e305c10512cc)
+
+* Ajouter une authentification pour la base de données : 
+
+![Postgis_authentification](https://github.com/user-attachments/assets/b97a3722-0ecb-438a-bc89-3ac60656751f)
+
 
 * Dérouler ensuite les couches sous "public", et ajouter Segments et Compositions.
 
-![PostgisLayers](https://github.com/user-attachments/assets/d0c1bb09-920e-4789-a08b-50a81c1879d5)
+![Capture d’écran du 2024-10-15 12-13-10](https://github.com/user-attachments/assets/218bd1a6-7d79-4e9d-8fea-9f094d4915ad)
 
 
 ### Sources de données

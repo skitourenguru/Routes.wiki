@@ -1,6 +1,6 @@
 # Installation (Windows) :
 
-_Procédure d'installation tester sur windows 10_
+_Procédure d'installation testée sur windows 10_
 
 ## Prérequis
 

@@ -107,6 +107,8 @@ ogr2ogr -f PostgreSQL "PG:user=postgres password=postgres dbname=<nom de la base
 
 :heavy_exclamation_mark:_Bien penser à changer le nom de la base et le chemin vers le fichier._
 
+_Pour la couche Compositions : la colonne segments que l'on insère doit être de type text_ 
+
 * Dans Pgadmin4:
 
 ````

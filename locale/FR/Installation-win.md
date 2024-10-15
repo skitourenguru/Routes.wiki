@@ -19,7 +19,7 @@ https://www.enterprisedb.com/downloads/postgres-postgresql-downloads
 
 Choisir PostgreSQL Version 16.4, Windows x86-64.
 
-* Faire suivant jusqu'à ce qu'il soit demander un mot de passe. Mettre deux fois "postgres".
+* Faire suivant jusqu'à ce qu'il soit demandé un mot de passe. Mettre deux fois "postgres".
 * Faire suivant jusqu'à la fin.
 
 ### Stack Builder.

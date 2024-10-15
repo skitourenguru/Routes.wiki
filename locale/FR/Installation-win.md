@@ -27,10 +27,10 @@ Choisir PostgreSQL Version 16.4, Windows x86-64.
 * Choisir PostgreSQL 16 > suivant.
 * Choisir Spatial Extensions > Postgis 3.4 ...
 
-_Ne pas s'inquiéter si Stack Builder reste bloqué un moment, il semble que cela soit normal..._
+
 ![Installation_postgis](https://github.com/user-attachments/assets/85136a20-ca6e-4e2b-90b6-0305cc6debb4)
 
-
+_Ne pas s'inquiéter si Stack Builder reste bloqué un moment, il semble que cela soit normal..._
 
 ### Pgadmin4
 

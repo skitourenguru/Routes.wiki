@@ -91,6 +91,8 @@ ALTER TABLE IF EXISTS public.segments
 ````
 :heavy_exclamation_mark:_Bien penser à changer le SRID !_
 
+Exécuter (f5).
+
 
 * Ouvrir OSGeo4W Shell :
 

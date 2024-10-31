@@ -52,4 +52,4 @@ Triggers allow here to automatically update the composition of our route A to B 
 
 ## Installation
 
-To proceed with installation and configuration, click [here](https://github.com/skitourenguru/Routes/wiki/Installation) or on the installation tab.
+To proceed with installation and configuration, click [here](https://github.com/skitourenguru/Routes/wiki/Installation-en-win) or on the installation tab.

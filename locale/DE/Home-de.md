@@ -45,4 +45,4 @@ Die Trigger ermöglichen hier, die Zusammensetzung unserer Route A nach B automa
 
 ## Installation
 
-Um mit der Installation und Konfiguration fortzufahren, klicken Sie [hier](https://github.com/skitourenguru/Routes/wiki/Installation) oder auf den Reiter Installation.
+Um mit der Installation und Konfiguration fortzufahren, klicken Sie [hier](https://github.com/skitourenguru/Routes/wiki/Installation-de-win) oder auf den Reiter Installation.
